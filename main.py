@@ -8,13 +8,14 @@ white-noise / rain mp3s).
 
 controller.py decides which page is showing and what each click does; the
 pages (homepage.py, timer_page.py, assignments_page.py,
-projects_page.py) draw every frame. This file only shows
-those frames in a window and passes the mouse to the controller.
+projects_page.py) draw every frame. This file only shows those
+frames in a window and passes the mouse to the controller.
 """
 import os
 import sys
 import time
 import tkinter as tk
+from tkinter import filedialog
 
 from PIL import ImageTk
 
@@ -42,6 +43,7 @@ class MerakiApp:
         self.canvas.pack()
         self.image_id = self.canvas.create_image(0, 0, anchor="nw")
         self.canvas.bind("<Button-1>", self.on_click)
+        self.canvas.bind("<Button-3>", self.on_right_click)
         self.canvas.bind("<Motion>", self.on_motion)
         root.bind("<Key>", self.on_key)                      # typing in the text boxes
         root.bind("<MouseWheel>", self.on_wheel)             # Windows / macOS scrolling
@@ -66,7 +68,28 @@ class MerakiApp:
         self.canvas.config(cursor=self.app.hover(event.x, event.y))
 
     def on_click(self, event):
-        self.app.click(event.x, event.y)
+        action = self.app.click(event.x, event.y)
+
+        # AppController already returns "photo" when the frame is clicked.
+        # The controller's add_photos() method copies the selected files into
+        # my_photos/ and updates the frame + settings.json.
+        if action == "photo":
+            paths = filedialog.askopenfilenames(
+                parent=self.root,
+                title="Choose photos for your Meraki room",
+                filetypes=[
+                    ("Image files", "*.png *.jpg *.jpeg *.gif *.webp *.bmp"),
+                    ("All files", "*.*"),
+                ],
+            )
+            if paths:
+                self.app.add_photos(paths)
+
+    def on_right_click(self, event):
+        # AppController checks that the click is on the photo frame and,
+        # if photos exist, removes them and displays a confirmation toast.
+        self.app.right_click(event.x, event.y)
+        return "break"
 
     def on_key(self, event):
         self.app.key(event.char, event.keysym)
