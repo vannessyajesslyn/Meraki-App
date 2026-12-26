@@ -17,10 +17,7 @@ import os
 THEMES = [
     # id (= folder name)  shown name    cost   one line for the shop card        card colour if no art yet
     dict(id="default",  name="Cozy Room",  cost=0,   blurb="The original Meraki room.",     color=(255, 209, 220)),
-    dict(id="night",    name="Night Study", cost=150, blurb="Lamp light and a starry window.", color=(60, 64, 110)),
-    dict(id="winter",   name="Snow Day",   cost=300, blurb="Soft blues and falling snow.",   color=(196, 220, 240)),
-    dict(id="sakura",   name="Sakura",     cost=500, blurb="Pink blossoms everywhere.",      color=(250, 196, 214)),
-]
+    dict(id="night",    name="Pixel room", cost=150, blurb="Studying in a game POV", color=(60, 64, 110)),
 BY_ID = {t["id"]: t for t in THEMES}
 
 ACTIVE = {"theme": "default"}           # set by the controller before pages load pictures
