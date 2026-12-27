@@ -1,0 +1,32 @@
+MERAKI - THEMES BOARD
+
+1. Close Meraki and back up your current themes_page.py.
+2. Extract this ZIP.
+3. Copy themes_page.py into your Meraki-App-main folder, replacing the old one.
+4. Copy assets/themes_board.webp into your existing assets folder.
+   Do not replace or delete the entire assets folder.
+5. Open a terminal in Meraki-App-main and run:
+      python gl_meraki.py
+6. Open Themes from your profile icon.
+
+This update uses the existing square popup controller and two existing rooms.
+It changes only the Themes page and adds one image. It uses the artwork
+you supplied, with functional room previews, a real spendable point balance,
+and a 150-point Pixel Room unlock. After unlocking, press Use to switch.
+The lock disappears and In Use moves to the selected room.
+Close with the normal titlebar X, the yellow artwork button, or Escape.
+The existing blurry animated backdrop is retained.
+
+No new Python packages, no changes to your saved data or account system.
+The font uses the existing Winkle-Regular.ttf if available, otherwise the
+app's existing fallback font. Keep your current controller.py, themes.py,
+rewards.py and all existing backgrounds.
+This layout is designed for the current two rooms.
+
+If you run an already-built EXE, rebuild with your existing build.py
+after confirming that the Python version works.
+
+Validation: local render and interaction tests passed, including 150-point
+deduction, insufficient funds, ownership and balance persistence, switching
+both rooms, and closing the popup. Actual Windows video playback and live
+Firebase syncing were not tested by this update.
