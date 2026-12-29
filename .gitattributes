@@ -1,5 +1,7 @@
-dist/** linguist-generated=true
 build/** linguist-generated=true
-venv/** linguist-vendored=true
-.venv/** linguist-vendored=true
-**/*.spec linguist-generated=true
+dist/** linguist-generated=true
+
+*.msg linguist-vendored=true
+*.tcl linguist-vendored=true
+encoding/** linguist-vendored=true
+http1.0/** linguist-vendored=true
