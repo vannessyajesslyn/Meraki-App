@@ -1,7 +1,20 @@
+# PyInstaller generated files
 build/** linguist-generated=true
 dist/** linguist-generated=true
+*.toc linguist-generated=true
+xref-*.html linguist-generated=true
 
-*.msg linguist-vendored=true
-*.tcl linguist-vendored=true
+# Python cache
+**/__pycache__/** linguist-generated=true
+*.pyc linguist-generated=true
+
+# Bundled Tcl/Tk dependencies
 encoding/** linguist-vendored=true
 http1.0/** linguist-vendored=true
+*.msg linguist-vendored=true
+*.tcl linguist-vendored=true
+
+# Virtual environments
+venv/** linguist-vendored=true
+.venv/** linguist-vendored=true
+**/_internal/** linguist-vendored=true
